@@ -82,3 +82,16 @@ Supabase Security Advisor, rollback plan болон хэрэглэгчийн б�
 - [ ] Ажлын цаг, завсарлага, timezone шалгалтыг сервер талын availability/booking RPC-д нэмэх.
 
 > Энэ review нь зөвхөн catalog болон SELECT уншилт байсан. Production schema, өгөгдөл, Auth, RLS, grants, extensions-д ямар ч өөрчлөлт оруулаагүй.
+
+## Availability and booking flow QA (design stage)
+- [ ] Availability endpoint returns only UTC slot boundaries, never customer identifiers or notes.
+- [ ] Public availability query verifies approved business, active service/staff and staff-service assignment.
+- [ ] Staff-specific working hours override business defaults; missing staff day falls back to business hours.
+- [ ] Breaks, closed days, local weekday and timezone conversion are enforced server-side.
+- [ ] Pending/confirmed bookings suppress matching slots; cancelled bookings free the slot.
+- [ ] Concurrent inserts for one staff/time yield exactly one success via exclusion constraint.
+- [ ] Browser bundle and network payloads never contain service-role credentials.
+- [ ] Trigger rejects unapproved businesses, inactive or unrelated service/staff, invalid duration, schedule/timezone mismatch and break overlap.
+- [ ] Test the trigger against real PostgreSQL 17 in an isolated development database before release.
+
+> Availability Edge Function is design-only and has not been implemented or deployed.
