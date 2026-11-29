@@ -91,3 +91,6 @@ Production project-ийг зөвхөн SELECT/catalog уншилтаар шал�
 - Security advisor болон сөрөг тестүүд амжилттай болсны дараа л production-д нэвтрүүлэх төлөвлөгөө гаргах.
 
 **Анхааруулга:** Энэ саналын файл өөрөө ямар ч database өөрчлөлт хийхгүй. Одоогийн production schema, auth, edge functions хэвээр.
+
+## Availability implementation plan
+See `docs/appointments-availability-flow.md` for the privacy-safe availability endpoint, booking validation sequence, timezone rules, and concurrency/security test cases. The Edge Function remains design-only; no service-role secret or deployed endpoint has been created.
