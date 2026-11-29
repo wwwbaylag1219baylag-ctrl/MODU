@@ -1,0 +1,48 @@
+# НИЙТ.мн — цаг захиалгын QA / security test plan
+
+> Төлөв: review checklist. Одоогоор Supabase дээр тест ажиллуулаагүй; төлбөртэй branch үүсгээгүй.
+
+## Орчны хамгаалалт
+- [ ] Зөвхөн тусдаа development/test database дээр турших.
+- [ ] Production migration, production data, Auth тохиргоонд хүрэхгүй.
+- [ ] Эхлээд migration draft дахь `businesses(id, owner_id, status)` таамгийг бодит schema-тай тулгах.
+- [ ] RLS grants, admin helper, extension schema, migration naming conventions-ийг шалгах.
+
+## Schema / integrity
+- [ ] Үйлчилгээний duration 5–480 минутын гадна бол insert/update татгалзах.
+- [ ] Үнэ сөрөг бол татгалзах.
+- [ ] `starts_at >= ends_at` бол захиалга татгалзах.
+- [ ] Нэг ажилтан, ижил хугацааны pending/confirmed захиалгууд давхцахад хоёр дахь нь constraint violation авах.
+- [ ] Нэг ажилтны цагууд яг залгаа байвал зөвшөөрөх (`[start,end)`).
+- [ ] Өмнөх захиалга cancelled болсон бол тухайн завсар дахин захиалах боломжтой.
+- [ ] Өөр business-ийн service/staff ID-г холихыг composite foreign key хориглох.
+- [ ] Working-hours break нь ажлын эхлэл/төгсгөлийн гадна байвал татгалзах.
+
+## RLS isolation
+- [ ] Anon нь public approved байгууллагын идэвхтэй catalog-ийг л унших.
+- [ ] Pending/rejected байгууллагын үйлчилгээ, ажилтан, хуваарь anon-д харагдахгүй.
+- [ ] Owner A нь Owner B-ийн service/staff/hours-ийг унших, бичих, өөрчлөх боломжгүй.
+- [ ] Customer X нь Customer Y-ийн захиалгыг унших/өөрчлөх боломжгүй.
+- [ ] Customer нь `customer_id`-г өөр хүний ID болгон insert хийхэд татгалзах.
+- [ ] Anon захиалга insert/update/delete хийх боломжгүй.
+- [ ] Owner нь өөр business-ийн захиалгыг унших/өөрчлөх боломжгүй.
+- [ ] Update үед business/customer ownership солих оролдлого татгалзах.
+- [ ] Admin access-ийг зөвхөн одоогийн `private.is_admin()` загварт нийцүүлэн тусад нь шалгах.
+
+## Business workflow
+- [ ] Байгууллага өөрийн үйлчилгээ, ажилтан, ажлын цаг үүсгэх/засах/идэвхгүй болгох.
+- [ ] Боломжит цагийг үйлчилгээний duration, ажлын цаг, завсарлага, идэвхтэй захиалгатай тооцох.
+- [ ] Байгууллага pending захиалгыг батлах эсвэл цуцлах.
+- [ ] Customer зөвхөн өөрийн захиалгын төлөвийг харах.
+- [ ] Цуцлагдсан цаг availability-д дахин гарч ирэх.
+
+## Timezone / privacy
+- [ ] Монгол байгууллагын цаг `Asia/Ulaanbaatar`-аар зөв харагдах.
+- [ ] UTC хадгалалт болон local-time дүрслэл хооронд зөрүүгүй.
+- [ ] DST ашигладаг timezone-д шилжилтийн өдрийн хуваарь зөв тооцогдох.
+- [ ] Онош, өвчний түүх, регистр зэрэг эмзэг мэдээлэл захиалгын хүснэгтэд шаардагдахгүй.
+- [ ] Log болон алдааны мессежид access token, хувийн мэдээлэл гарахгүй.
+
+## Release gate
+Production руу гаргахын өмнө migration review, RLS negative tests, double-book concurrency test,
+Supabase Security Advisor, rollback plan болон хэрэглэгчийн баталгаажуулалтын шийдвэр бүгд шаардлагатай.
