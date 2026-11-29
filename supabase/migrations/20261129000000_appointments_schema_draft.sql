@@ -224,16 +224,19 @@ with check (
   )
   and exists (
     select 1 from public.appointment_services s
-    where s.id = service_id and s.business_id = business_id and s.is_active
+    where s.id = public.appointments.service_id
+      and s.business_id = public.appointments.business_id and s.is_active
   )
   and exists (
     select 1 from public.appointment_staff st
-    where st.id = staff_id and st.business_id = business_id and st.is_active
+    where st.id = public.appointments.staff_id
+      and st.business_id = public.appointments.business_id and st.is_active
   )
   and exists (
     select 1 from public.appointment_staff_services ss
-    where ss.staff_id = staff_id and ss.service_id = service_id
-      and ss.business_id = business_id
+    where ss.staff_id = public.appointments.staff_id
+      and ss.service_id = public.appointments.service_id
+      and ss.business_id = public.appointments.business_id
   )
 );
 
