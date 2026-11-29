@@ -78,7 +78,7 @@ create table if not exists public.appointments (
   business_id uuid not null references public.businesses(id) on delete cascade,
   service_id uuid not null,
   staff_id uuid not null,
-  customer_id uuid not null references auth.users(id) on delete restrict,
+  customer_id uuid not null references public.profiles(id) on delete restrict,
   starts_at timestamptz not null,
   ends_at timestamptz not null,
   status text not null default 'pending'
@@ -200,7 +200,7 @@ with check (exists (
 ));
 
 -- Customer sees own bookings; owner sees bookings for own business.
-create policy "customers and owners read relevant appointments"
+create policy "customers owners and admins read relevant appointments"
 on public.appointments for select to authenticated
 using (
   customer_id = (select auth.uid())
@@ -208,6 +208,7 @@ using (
     select 1 from public.businesses b
     where b.id = business_id and b.owner_id = (select auth.uid())
   )
+  or private.is_admin()
 );
 
 -- Authenticated customer can request a booking only as themselves.
@@ -221,21 +222,152 @@ with check (
     select 1 from public.businesses b
     where b.id = business_id and b.status = 'approved'
   )
+  and exists (
+    select 1 from public.appointment_services s
+    where s.id = service_id and s.business_id = business_id and s.is_active
+  )
+  and exists (
+    select 1 from public.appointment_staff st
+    where st.id = staff_id and st.business_id = business_id and st.is_active
+  )
+  and exists (
+    select 1 from public.appointment_staff_services ss
+    where ss.staff_id = staff_id and ss.service_id = service_id
+      and ss.business_id = business_id
+  )
 );
 
 -- Business owners can update only their own business bookings.
-create policy "owners update own appointments"
+create policy "owners and admins update appointment status"
 on public.appointments for update to authenticated
-using (exists (
-  select 1 from public.businesses b
-  where b.id = business_id and b.owner_id = (select auth.uid())
-))
-with check (exists (
-  select 1 from public.businesses b
-  where b.id = business_id and b.owner_id = (select auth.uid())
-));
+using (
+  private.is_admin()
+  or exists (
+    select 1 from public.businesses b
+    where b.id = business_id and b.owner_id = (select auth.uid())
+  )
+)
+with check (
+  private.is_admin()
+  or exists (
+    select 1 from public.businesses b
+    where b.id = business_id and b.owner_id = (select auth.uid())
+  )
+);
 
--- Grants, admin policy integration, safe status transitions, and customer cancellation
--- are intentionally left for a follow-up after reviewing current project conventions.
+create policy "customers cancel own appointments"
+on public.appointments for update to authenticated
+using (customer_id = (select auth.uid()))
+with check (customer_id = (select auth.uid()) and status = 'cancelled');
+
+-- Keep admin management aligned with the existing private.is_admin() helper.
+create policy "admins manage appointment services"
+on public.appointment_services for all to authenticated
+using (private.is_admin()) with check (private.is_admin());
+create policy "admins manage appointment staff"
+on public.appointment_staff for all to authenticated
+using (private.is_admin()) with check (private.is_admin());
+create policy "admins manage appointment staff service links"
+on public.appointment_staff_services for all to authenticated
+using (private.is_admin()) with check (private.is_admin());
+create policy "admins manage appointment working hours"
+on public.appointment_working_hours for all to authenticated
+using (private.is_admin()) with check (private.is_admin());
+
+-- Validate service/staff linkage and exact service duration at the database boundary.
+create or replace function private.validate_appointment_booking()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $function$
+declare
+  v_duration integer;
+begin
+  if tg_op = 'INSERT'
+     or row(new.business_id, new.service_id, new.staff_id, new.starts_at, new.ends_at)
+        is distinct from
+        row(old.business_id, old.service_id, old.staff_id, old.starts_at, old.ends_at) then
+    select s.duration_minutes into v_duration
+    from public.appointment_services s
+    where s.id = new.service_id
+      and s.business_id = new.business_id
+      and s.is_active;
+
+    if not found then
+      raise exception 'Service is unavailable for this business'
+        using errcode = '23514';
+    end if;
+
+    if not exists (
+      select 1 from public.appointment_staff st
+      where st.id = new.staff_id
+        and st.business_id = new.business_id
+        and st.is_active
+    ) then
+      raise exception 'Staff member is unavailable for this business'
+        using errcode = '23514';
+    end if;
+
+    if not exists (
+      select 1 from public.appointment_staff_services ss
+      where ss.staff_id = new.staff_id
+        and ss.service_id = new.service_id
+        and ss.business_id = new.business_id
+    ) then
+      raise exception 'Staff member is not assigned to this service'
+        using errcode = '23514';
+    end if;
+
+    if new.ends_at <> new.starts_at + make_interval(mins => v_duration) then
+      raise exception 'Appointment length must match service duration'
+        using errcode = '23514';
+    end if;
+  end if;
+
+  if tg_op = 'UPDATE' and new.status is distinct from old.status then
+    if not (
+      (old.status = 'pending' and new.status in ('confirmed', 'cancelled'))
+      or
+      (old.status = 'confirmed' and new.status in ('cancelled', 'completed', 'no_show'))
+    ) then
+      raise exception 'Invalid appointment status transition'
+        using errcode = '23514';
+    end if;
+  end if;
+
+  return new;
+end;
+$function$;
+
+create trigger appointments_validate_booking
+before insert or update on public.appointments
+for each row execute function private.validate_appointment_booking();
+
+-- Public schema tables are no longer auto-exposed by default. Grant only
+-- the operations required by the RLS policies and booking workflow.
+grant usage on schema public to anon, authenticated;
+grant select on public.appointment_services,
+                public.appointment_staff,
+                public.appointment_staff_services,
+                public.appointment_working_hours
+to anon, authenticated;
+grant insert, update, delete on public.appointment_services,
+                               public.appointment_staff,
+                               public.appointment_staff_services,
+                               public.appointment_working_hours
+to authenticated;
+grant select, insert on public.appointments to authenticated;
+grant update (status) on public.appointments to authenticated;
+
+-- One schedule per business/day and one per staff/day.
+create unique index appointment_hours_business_day_unique
+  on public.appointment_working_hours (business_id, weekday)
+  where staff_id is null;
+create unique index appointment_hours_staff_day_unique
+  on public.appointment_working_hours (staff_id, weekday)
+  where staff_id is not null;
+
+-- Working-hours enforcement (including breaks) belongs in the availability/
+-- booking RPC before production; the exclusion constraint still blocks overlap.
 
 commit;
