@@ -376,6 +376,11 @@ begin
         and h.weekday = v_local_weekday;
     end if;
 
+    if v_hours.timezone is distinct from v_timezone then
+      raise exception 'All schedules for a business must use one timezone'
+        using errcode = '23514';
+    end if;
+
     if not found or v_hours.is_closed then
       raise exception 'No working hours are configured for this day'
         using errcode = '23514';
