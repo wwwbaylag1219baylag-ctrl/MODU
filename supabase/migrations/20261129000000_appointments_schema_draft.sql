@@ -285,11 +285,27 @@ set search_path = pg_catalog, public
 as $function$
 declare
   v_duration integer;
+  v_hours public.appointment_working_hours%rowtype;
+  v_timezone text;
+  v_local_start timestamp;
+  v_local_end timestamp;
+  v_local_weekday smallint;
+  v_business_status text;
 begin
   if tg_op = 'INSERT'
      or row(new.business_id, new.service_id, new.staff_id, new.starts_at, new.ends_at)
         is distinct from
         row(old.business_id, old.service_id, old.staff_id, old.starts_at, old.ends_at) then
+
+    select b.status into v_business_status
+    from public.businesses b
+    where b.id = new.business_id;
+
+    if v_business_status is distinct from 'approved' then
+      raise exception 'Business is not approved for appointments'
+        using errcode = '23514';
+    end if;
+
     select s.duration_minutes into v_duration
     from public.appointment_services s
     where s.id = new.service_id
@@ -323,6 +339,59 @@ begin
 
     if new.ends_at <> new.starts_at + make_interval(mins => v_duration) then
       raise exception 'Appointment length must match service duration'
+        using errcode = '23514';
+    end if;
+
+    -- All schedules for one business must use the same IANA timezone.
+    select h.timezone into v_timezone
+    from public.appointment_working_hours h
+    where h.business_id = new.business_id
+    order by (h.staff_id is not null), h.weekday
+    limit 1;
+
+    if v_timezone is null
+       or not exists (
+         select 1 from pg_catalog.pg_timezone_names z
+         where z.name = v_timezone
+       ) then
+      raise exception 'A valid business schedule timezone is required'
+        using errcode = '23514';
+    end if;
+
+    v_local_start := new.starts_at at time zone v_timezone;
+    v_local_end := new.ends_at at time zone v_timezone;
+    v_local_weekday := extract(dow from v_local_start)::smallint;
+
+    select h.* into v_hours
+    from public.appointment_working_hours h
+    where h.business_id = new.business_id
+      and h.staff_id = new.staff_id
+      and h.weekday = v_local_weekday;
+
+    if not found then
+      select h.* into v_hours
+      from public.appointment_working_hours h
+      where h.business_id = new.business_id
+        and h.staff_id is null
+        and h.weekday = v_local_weekday;
+    end if;
+
+    if not found or v_hours.is_closed then
+      raise exception 'No working hours are configured for this day'
+        using errcode = '23514';
+    end if;
+
+    if v_local_start::date <> v_local_end::date
+       or v_local_start::time < v_hours.opens_at
+       or v_local_end::time > v_hours.closes_at then
+      raise exception 'Appointment is outside working hours'
+        using errcode = '23514';
+    end if;
+
+    if v_hours.break_start is not null
+       and v_local_start::time < v_hours.break_end
+       and v_local_end::time > v_hours.break_start then
+      raise exception 'Appointment overlaps the working-hours break'
         using errcode = '23514';
     end if;
   end if;
