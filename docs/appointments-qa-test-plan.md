@@ -58,3 +58,15 @@ Supabase Security Advisor, rollback plan болон хэрэглэгчийн б�
 - [ ] Demo баталгаажуулах товч бодит захиалга хадгалахгүй гэдгийг UI дээр тодорхой харуулах.
 
 > 2026-11-29: Frontend demo-ийн огноо/цагийн validation, хайлт, keyboard accessibility сайжруулсан. Энэ commit дээр GitHub Actions workflow run бүртгэгдээгүй; автомат CI шалгалт хийгдсэн гэж үзэхгүй.
+
+## Production schema review notes (read-only, 2026-11-29)
+- [x] `public.businesses` нь `owner_id -> public.profiles(id)` FK, `status`, `verified` баганатай.
+- [x] `private.is_admin()` одоогийн helper байна; production функцэд өөрчлөлт хийгээгүй.
+- [x] PostgreSQL 17.11, `extensions` болон `private` schema байна.
+- [x] `btree_gist` extension боломжтой (`1.7`) боловч одоогоор installed биш; migration draft-д install алхам байгаа.
+- [x] `appointment_*` хүснэгтүүд production-д байхгүй.
+- [ ] Туршилтын орчинд `btree_gist` install, exclusion constraint, trigger compile болон давхар захиалгын тест ажиллуулах.
+- [ ] Explicit table grants / Data API exposure, RLS owner/customer/admin isolation-ийг турших.
+- [ ] Ажлын цаг, завсарлага, timezone шалгалтыг сервер талын availability/booking RPC-д нэмэх.
+
+> Энэ review нь зөвхөн catalog болон SELECT уншилт байсан. Production schema, өгөгдөл, Auth, RLS, grants, extensions-д ямар ч өөрчлөлт оруулаагүй.
