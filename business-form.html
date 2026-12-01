@@ -2,7 +2,119 @@
 :root{color-scheme:dark;--bg:#10110f;--panel:#191a17;--line:#34352e;--gold:#efc34e;--text:#f7f5ed;--muted:#aaa99f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding:22px}.wrap{max-width:760px;margin:auto}.brand{display:block;text-align:center;font-size:27px;font-weight:950;text-decoration:none;color:var(--text);margin:10px 0 24px}.brand span{color:var(--gold)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}.eyebrow{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:1.5px}h1{font-size:27px;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:800;margin:14px 0 7px}input,select,textarea{width:100%;border:1px solid var(--line);background:#10110f;border-radius:10px;padding:13px;color:var(--text);font:inherit;font-size:13px}textarea{min-height:125px;resize:vertical}input:focus,select:focus,textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}.notice{padding:12px;border:1px solid #665329;background:#242016;border-radius:10px;color:#efdda9;font-size:12px;line-height:1.7;margin:16px 0}.hint{font-size:10px;color:var(--muted);line-height:1.6;margin-top:6px}.location-btn{border:1px solid #92742e;background:#342b19;color:var(--gold);border-radius:9px;padding:12px 15px;font-size:12px;font-weight:900;cursor:pointer}.location-btn:disabled{opacity:.6}.map-panel{display:none;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#10110f}.map-panel.open{display:block}.map-canvas{height:340px;width:100%;border-radius:9px;z-index:1}.map-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.map-actions button{border:1px solid #92742e;background:#342b19;color:var(--gold);border-radius:8px;padding:11px 14px;font-size:12px;font-weight:900}.map-actions .confirm{background:var(--gold);color:#17150e;border-color:var(--gold)}.map-help{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0}.primary{width:100%;padding:14px;background:var(--gold);color:#17150e;border:0;border-radius:10px;font-weight:950;margin-top:20px;cursor:pointer}.primary:disabled{opacity:.55}.msg{display:none;margin-top:14px;padding:12px;border-radius:9px;background:#27251d;color:#f2d98c;font-size:12px;line-height:1.6}.back{display:block;text-align:center;color:var(--muted);font-size:12px;margin:18px;text-decoration:none}@media(max-width:560px){body{padding:12px}.panel{padding:18px}.grid{grid-template-columns:1fr}.full{grid-column:auto}}
 .bank-modal{display:none;position:fixed;inset:0;z-index:9999;background:#000b;padding:18px;align-items:center;justify-content:center}.bank-modal.open{display:flex}.bank-box{width:100%;max-width:480px;background:#191a17;border:1px solid #92742e;border-radius:18px;padding:22px;box-shadow:0 18px 70px #000}.bank-box h2{margin:0 0 8px;font-size:21px}.bank-box p{font-size:12px;line-height:1.6;color:#aaa99f}.bank-option{display:flex;align-items:center;gap:10px;border:1px solid #494638;border-radius:10px;padding:13px;margin:10px 0;cursor:pointer}.bank-option input{width:auto;accent-color:#efc34e}.bank-account{display:none;padding:13px;border:1px solid #665329;background:#242016;border-radius:10px;color:#efdda9;font-size:13px;line-height:1.8;margin-top:12px}.bank-account.show{display:block}.bank-actions{display:flex;gap:9px;margin-top:16px}.bank-actions button{flex:1;padding:13px;border-radius:9px;border:1px solid #92742e;font-weight:900}.bank-actions .continue{background:#efc34e;color:#17150e}</style></head><body><main class="wrap"><a class="brand" href="index.html">ОЙРХОН<span>.мн</span></a><section class="panel"><div class="eyebrow">ОЙРХОН · БИЗНЕСИЙН БҮРТГЭЛ</div><h1>Бизнесээ танилцуулаарай.</h1><p class="sub">Бизнесийн мэдээллээ илгээнэ үү. Админ хянаж баталгаажуулсны дараа бизнесийн лавлахад нийтлэгдэнэ.</p><div class="notice" id="feeNotice" hidden aria-live="polite"></div><form id="form" onsubmit="return false;"><input type="hidden" id="selectedBankField" value=""><div class="grid">
 <div class="full"><label for="name">Бизнесийн нэр *</label><input id="name" required minlength="2" maxlength="120" placeholder="Байгууллага, дэлгүүрийн нэр"></div>
-<div><label for="category">Үйл ажиллагааны төрөл *</label><select id="category" required><option value="">Сонгох</option><option value="shopping">Худалдаа</option><option value="property">Үл хөдлөх</option><option value="auto">Авто</option><option value="services">Үйлчилгээ</option><option value="food">Хоол, хүнс</option><option value="jobs">Ажил, бизнес</option><option value="education">Боловсрол</option><option value="health">Эрүүл мэнд</option><option value="travel">Аялал</option><option value="events">Үзвэр, эвент</option><option value="pets">Амьтан</option><option value="other">Бусад</option></select></div>
+<div><label for="category">Үйл ажиллагааны төрөл *</label><select id="category" required>
+<option value="">Үйл ажиллагаагаа сонгох</option>
+<optgroup label="Худалдаа">
+<option value="shop|Супермаркет, хүнсний дэлгүүр">Супермаркет, хүнсний дэлгүүр</option>
+<option value="shop|Зах, худалдааны төв">Зах, худалдааны төв</option>
+<option value="shop|Гар утас, таблет">Гар утас, таблет</option>
+<option value="shop|Компьютер, дагалдах хэрэгсэл">Компьютер, дагалдах хэрэгсэл</option>
+<option value="shop|Гэр ахуйн цахилгаан бараа">Гэр ахуйн цахилгаан бараа</option>
+<option value="shop|Хувцас, гутал">Хувцас, гутал</option>
+<option value="shop|Гоо сайхан, арьс арчилгаа">Гоо сайхан, арьс арчилгаа</option>
+<option value="shop|Гэр ахуйн бараа">Гэр ахуйн бараа</option>
+<option value="shop|Спорт, аяллын хэрэгсэл">Спорт, аяллын хэрэгсэл</option>
+<option value="shop|Хүүхдийн бараа">Хүүхдийн бараа</option>
+<option value="shop|Тавилга, интерьер">Тавилга, интерьер</option>
+<option value="shop|Бусад бараа">Бусад бараа</option>
+</optgroup>
+<optgroup label="Үл хөдлөх">
+<option value="service|Орон сууц худалдах">Орон сууц худалдах</option>
+<option value="service|Орон сууц түрээслэх">Орон сууц түрээслэх</option>
+<option value="service|Хаус, амины орон сууц">Хаус, амины орон сууц</option>
+<option value="service|Газар худалдах">Газар худалдах</option>
+<option value="service|Оффис, үйлчилгээний талбай">Оффис, үйлчилгээний талбай</option>
+<option value="service|Агуулах, үйлдвэрлэлийн байр">Агуулах, үйлдвэрлэлийн байр</option>
+<option value="service|Үл хөдлөх хөрөнгийн зуучлал">Үл хөдлөх хөрөнгийн зуучлал</option>
+</optgroup>
+<optgroup label="Авто">
+<option value="service|Суудлын автомашин">Суудлын автомашин</option>
+<option value="service|Жийп, SUV">Жийп, SUV</option>
+<option value="service|Ачааны автомашин">Ачааны автомашин</option>
+<option value="service|Мотоцикл">Мотоцикл</option>
+<option value="service|Авто сэлбэг">Авто сэлбэг</option>
+<option value="service|Дугуй, обуд">Дугуй, обуд</option>
+<option value="service|Автозасвар, оношилгоо">Автозасвар, оношилгоо</option>
+<option value="service|Автомашин угаалга">Автомашин угаалга</option>
+<option value="service|Авто түрээс">Авто түрээс</option>
+<option value="service|Дугуй засвар, вулканжуулалт">Дугуй засвар, вулканжуулалт</option>
+<option value="service|Авто чирэгч, тусламж">Авто чирэгч, тусламж</option>
+<option value="service|Аккумулятор, гагнуурын үйлчилгээ">Аккумулятор, гагнуурын үйлчилгээ</option>
+</optgroup>
+<optgroup label="Үйлчилгээ">
+<option value="service|Гэр ахуйн засвар">Гэр ахуйн засвар</option>
+<option value="service|Цэвэрлэгээ">Цэвэрлэгээ</option>
+<option value="service|Сантехник, цахилгаан">Сантехник, цахилгаан</option>
+<option value="service|Барилга, засал">Барилга, засал</option>
+<option value="service|Тээвэр, хүргэлт">Тээвэр, хүргэлт</option>
+<option value="service|Гоо сайхан">Гоо сайхан</option>
+<option value="service|Хууль, зөвлөгөө">Хууль, зөвлөгөө</option>
+<option value="service|Фото, видео үйлчилгээ">Фото, видео үйлчилгээ</option>
+<option value="service|Мужаан, тавилга">Мужаан, тавилга</option>
+<option value="service|Халаалт, агааржуулалт">Халаалт, агааржуулалт</option>
+<option value="service|Зам, талбайн тусламж">Зам, талбайн тусламж</option>
+</optgroup>
+<optgroup label="Хоол, хүнс">
+<option value="food|Ресторан, кафе">Ресторан, кафе</option>
+<option value="food|Хүргэлтийн хоол">Хүргэлтийн хоол</option>
+<option value="food|Мах, махан бүтээгдэхүүн">Мах, махан бүтээгдэхүүн</option>
+<option value="food|Жимс, ногоо">Жимс, ногоо</option>
+<option value="food|Талх, нарийн боов">Талх, нарийн боов</option>
+<option value="food|Кофе, ундаа">Кофе, ундаа</option>
+</optgroup>
+<optgroup label="Ажил, бизнес">
+<option value="company|Ажлын байр">Ажлын байр</option>
+<option value="company|Цагийн ажил">Цагийн ажил</option>
+<option value="company|Зайнаас ажиллах">Зайнаас ажиллах</option>
+<option value="company|Бизнесийн үйлчилгээ">Бизнесийн үйлчилгээ</option>
+<option value="company|Тоног төхөөрөмж">Тоног төхөөрөмж</option>
+<option value="company|Түншлэл, хөрөнгө оруулалт">Түншлэл, хөрөнгө оруулалт</option>
+</optgroup>
+<optgroup label="Боловсрол">
+<option value="service|Хэлний сургалт">Хэлний сургалт</option>
+<option value="service|Мэргэжлийн сургалт">Мэргэжлийн сургалт</option>
+<option value="service|Хүүхдийн сургалт">Хүүхдийн сургалт</option>
+<option value="service|Онлайн сургалт">Онлайн сургалт</option>
+<option value="service|Их, дээд сургууль">Их, дээд сургууль</option>
+<option value="service|Хувийн багш">Хувийн багш</option>
+</optgroup>
+<optgroup label="Эрүүл мэнд">
+<option value="service|Эмнэлэг, клиник">Эмнэлэг, клиник</option>
+<option value="service|Шүдний эмнэлэг">Шүдний эмнэлэг</option>
+<option value="service|Эмийн сан">Эмийн сан</option>
+<option value="service|Оношилгоо, лаборатори">Оношилгоо, лаборатори</option>
+<option value="service|Сэргээн засах">Сэргээн засах</option>
+<option value="service|Эрүүл мэндийн зөвлөгөө">Эрүүл мэндийн зөвлөгөө</option>
+</optgroup>
+<optgroup label="Аялал">
+<option value="service|Аяллын багц">Аяллын багц</option>
+<option value="service|Зочид буудал">Зочид буудал</option>
+<option value="service|Амралтын газар">Амралтын газар</option>
+<option value="service|Онгоц, тээврийн тасалбар">Онгоц, тээврийн тасалбар</option>
+<option value="service|Хөтөч, аяллын үйлчилгээ">Хөтөч, аяллын үйлчилгээ</option>
+<option value="service|Жуулчны бааз, кемп">Жуулчны бааз, кемп</option>
+</optgroup>
+<optgroup label="Үзвэр, эвент">
+<option value="service|Тоглолт">Тоглолт</option>
+<option value="service|Кино, театр">Кино, театр</option>
+<option value="service|Үзэсгэлэн">Үзэсгэлэн</option>
+<option value="service|Спортын арга хэмжээ">Спортын арга хэмжээ</option>
+<option value="service|Хурим, арга хэмжээний үйлчилгээ">Хурим, арга хэмжээний үйлчилгээ</option>
+</optgroup>
+<optgroup label="Амьтан">
+<option value="service|Нохой, муур">Нохой, муур</option>
+<option value="service|Амьтны хэрэгсэл">Амьтны хэрэгсэл</option>
+<option value="service|Мал эмнэлэг">Мал эмнэлэг</option>
+<option value="service|Амьтан асаргаа">Амьтан асаргаа</option>
+<option value="service|Амьтан үрчлүүлэх">Амьтан үрчлүүлэх</option>
+</optgroup>
+<optgroup label="Бусад">
+<option value="company|Олон нийтийн мэдээлэл">Олон нийтийн мэдээлэл</option>
+<option value="company|Сайн дурын ажил">Сайн дурын ажил</option>
+<option value="company|Хандив, тусламж">Хандив, тусламж</option>
+<option value="company|Бусад ангилал">Бусад ангилал</option>
+</optgroup>
+</select></div>
 <div><label for="location">Байршил *</label><select id="location" required><option value="">Аймаг, хот сонгох</option><option>Улаанбаатар</option><option>Архангай</option><option>Баян-Өлгий</option><option>Баянхонгор</option><option>Булган</option><option>Говь-Алтай</option><option>Говьсүмбэр</option><option>Дархан-Уул</option><option>Дорноговь</option><option>Дорнод</option><option>Дундговь</option><option>Завхан</option><option>Орхон</option><option>Өвөрхангай</option><option>Өмнөговь</option><option>Сүхбаатар</option><option>Сэлэнгэ</option><option>Төв</option><option>Увс</option><option>Ховд</option><option>Хөвсгөл</option><option>Хэнтий</option></select></div>\n<div><label for="subLocation">Сум / дүүрэг</label><input id="subLocation" maxlength="80" required placeholder="Жишээ: Улиастай сум, 1-р баг"><p class="hint">Сум, дүүрэг эсвэл багийн нэрээ бичнэ үү.</p></div>
 <div class="full"><label>Үйлчилгээний яг байршил</label><button class="location-btn" id="openMapBtn" type="button">🗺️ Газрын зураг нээж байршил сонгох</button><p class="hint" id="locationStatus" aria-live="polite">Эхлээд аймаг, сум/дүүргээ сонгоод газрын зураг дээр байршлаа тэмдэглэнэ үү. GPS шаардлагагүй.</p><div class="map-panel" id="mapPanel"><p class="map-help">Сонгосон аймаг, сумын орчимд газрын зураг нээгдэнэ. Үйлчилгээнийхээ байршил дээр нэг дарж шар тэмдэглэгээ тавина. Тэмдэглэгээг чирж засаж болно.</p><div id="locationMap" class="map-canvas"></div><div class="map-actions"><button type="button" id="mapSearchBtn">Сонгосон сум руу очих</button><button type="button" class="confirm" id="confirmMapBtn" disabled>✓ Байршил батлах</button></div></div></div>
 <div class="full"><label for="description">Бизнесийн танилцуулга *</label><textarea id="description" required minlength="10" maxlength="10000" placeholder="Үйл ажиллагаа, бүтээгдэхүүн, үйлчилгээнийхээ талаар бичнэ үү."></textarea></div>
@@ -32,7 +144,7 @@ const sb=createClient('https://oyxvjatfuqzukdrdlvfb.supabase.co','sb_publishable
 const $=id=>document.getElementById(id),msg=t=>{$('msg').textContent=t;$('msg').style.display='block'};
 const {data:{session}}=await sb.auth.getSession();if(!session)location.href='auth.html?mode=signup&next=business-form.html';
 const editId=new URLSearchParams(location.search).get('id');let feeReady=false,isFirstBusiness=false;const feeNotice=$('feeNotice');feeNotice.hidden=true;try{if(editId){feeReady=true;}else{const {count,error:countError}=await sb.from('businesses').select('id',{count:'exact',head:true}).eq('owner_id',session.user.id);if(countError)throw countError;isFirstBusiness=(count||0)===0;feeReady=true;if(isFirstBusiness){feeNotice.hidden=false;feeNotice.textContent='Эхний байршуулалт үнэгүй.';}}}catch(checkError){feeReady=false;}let existingLogo=null,selectedCoordinates={latitude:null,longitude:null};
-if(session&&editId){const {data:x,error}=await sb.from('businesses').select('*').eq('id',editId).eq('owner_id',session.user.id).maybeSingle();if(error||!x){msg('Бизнес олдсонгүй эсвэл засах эрхгүй байна.')}else{$('name').value=x.name;$('category').value=x.category;$('location').value=x.location.split(' · ')[0];$('subLocation').value=x.location.includes(' · ')?x.location.split(' · ').slice(1).join(' · '):'';$('description').value=x.description;$('phone').value=x.phone||'';$('email').value=x.email||'';existingLogo=x.logo_url;selectedCoordinates={latitude:x.latitude??null,longitude:x.longitude??null};if(selectedCoordinates.latitude!==null&&selectedCoordinates.longitude!==null)$('locationStatus').textContent='✓ Өмнө хадгалсан газрын зураг дээрх байршил байна. Газрын зураг нээж засаж болно.';document.querySelector('h1').textContent='Бизнесийн мэдээллээ засах.';$('send').textContent='Шинэчлээд хяналтад илгээх →';if(existingLogo)msg('Одоогийн лого хадгалагдсан. Шинэ лого сонговол солино.')}}
+if(session&&editId){const {data:x,error}=await sb.from('businesses').select('*').eq('id',editId).eq('owner_id',session.user.id).maybeSingle();if(error||!x){msg('Бизнес олдсонгүй эсвэл засах эрхгүй байна.')}else{$('name').value=x.name;$('category').value=x.category+'|'+(x.activity_type||'');$('location').value=x.location.split(' · ')[0];$('subLocation').value=x.location.includes(' · ')?x.location.split(' · ').slice(1).join(' · '):'';$('description').value=x.description;$('phone').value=x.phone||'';$('email').value=x.email||'';existingLogo=x.logo_url;selectedCoordinates={latitude:x.latitude??null,longitude:x.longitude??null};if(selectedCoordinates.latitude!==null&&selectedCoordinates.longitude!==null)$('locationStatus').textContent='✓ Өмнө хадгалсан газрын зураг дээрх байршил байна. Газрын зураг нээж засаж болно.';document.querySelector('h1').textContent='Бизнесийн мэдээллээ засах.';$('send').textContent='Шинэчлээд хяналтад илгээх →';if(existingLogo)msg('Одоогийн лого хадгалагдсан. Шинэ лого сонговол солино.')}}
 window.addEventListener('oirkhon-map-point',e=>{selectedCoordinates=e.detail;});
 
 
@@ -40,7 +152,7 @@ window.addEventListener('oirkhon-map-point',e=>{selectedCoordinates=e.detail;});
 $('form').addEventListener('submit',async e=>{e.preventDefault();if(!session)return;if(!feeReady){msg('Бүртгэлийн нөхцөлийг шалгаж чадсангүй. Интернэтээ шалгаад хуудсыг дахин ачаална уу.');return}if(selectedCoordinates.latitude===null||selectedCoordinates.longitude===null){msg('Газрын зураг нээж байршлаа тэмдэглээд “Байршил батлах” дарна уу.');return}const f=$('logo').files[0];if(f&&(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5242880)){msg('Лого JPG, PNG эсвэл WEBP бөгөөд 5 MB-аас бага байх ёстой.');return}
 $('send').disabled=true;$('send').textContent='Илгээж байна…';let logoUrl=existingLogo,uploadedPath=null;
 try{if(f){uploadedPath=session.user.id+'/'+crypto.randomUUID()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await sb.storage.from('niit-uploads').upload(uploadedPath,f,{cacheControl:'3600',upsert:false});if(error)throw error;logoUrl=sb.storage.from('niit-uploads').getPublicUrl(uploadedPath).data.publicUrl}
-const row={owner_id:session.user.id,name:$('name').value.trim(),category:$('category').value,description:$('description').value.trim(),location:$('location').value+($('subLocation').value.trim()?' · '+$('subLocation').value.trim():''),phone:$('phone').value.trim()||null,email:$('email').value.trim()||null,logo_url:logoUrl,latitude:selectedCoordinates.latitude,longitude:selectedCoordinates.longitude,status:'pending',verified:false};
+const selectedType=$('category').value.split('|');if(selectedType.length!==2||!selectedType[1]){msg('Үйл ажиллагааны төрлөө сонгоно уу.');return}const row={owner_id:session.user.id,name:$('name').value.trim(),category:selectedType[0],activity_type:selectedType[1],description:$('description').value.trim(),location:$('location').value+($('subLocation').value.trim()?' · '+$('subLocation').value.trim():''),phone:$('phone').value.trim()||null,email:$('email').value.trim()||null,logo_url:logoUrl,latitude:selectedCoordinates.latitude,longitude:selectedCoordinates.longitude,status:'pending',verified:false};
 let error,newBusinessId=null;if(editId){({error}=await sb.from('businesses').update(row).eq('id',editId).eq('owner_id',session.user.id))}else{row.slug='biz-'+crypto.randomUUID().slice(0,12);const result=await sb.from('businesses').insert(row).select('id').single();error=result.error;newBusinessId=result.data?.id||null;}
 if(error)throw error;if(!editId&&!isFirstBusiness){location.href='payment.html?target=business:'+encodeURIComponent(newBusinessId)+'&name='+encodeURIComponent($('name').value.trim());return}msg(editId?'Бизнесийн өөрчлөлт хяналтад илгээгдлээ. Админ шалгаж баталгаажуулсны дараа шинэ мэдээлэл нийтлэгдэнэ.':'Эхний байршуулалт үнэгүй. Бизнесийн мэдээлэл админы хяналтад илгээгдлээ. Баталгаажсаны дараа нийтлэгдэнэ.');$('send').textContent='Амжилттай илгээгдлээ ✓';$('send').disabled=true;setTimeout(()=>location.href='account.html',1500);
 }catch(err){if(uploadedPath)await sb.storage.from('niit-uploads').remove([uploadedPath]);msg(err.message||'Илгээхэд алдаа гарлаа.')}finally{$('send').disabled=false;$('send').textContent=editId?'Шинэчлээд хяналтад илгээх →':'Баталгаажуулалтад илгээх →'}});
