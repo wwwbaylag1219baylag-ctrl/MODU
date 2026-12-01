@@ -3,117 +3,29 @@
 .bank-modal{display:none;position:fixed;inset:0;z-index:9999;background:#000b;padding:18px;align-items:center;justify-content:center}.bank-modal.open{display:flex}.bank-box{width:100%;max-width:480px;background:#191a17;border:1px solid #92742e;border-radius:18px;padding:22px;box-shadow:0 18px 70px #000}.bank-box h2{margin:0 0 8px;font-size:21px}.bank-box p{font-size:12px;line-height:1.6;color:#aaa99f}.bank-option{display:flex;align-items:center;gap:10px;border:1px solid #494638;border-radius:10px;padding:13px;margin:10px 0;cursor:pointer}.bank-option input{width:auto;accent-color:#efc34e}.bank-account{display:none;padding:13px;border:1px solid #665329;background:#242016;border-radius:10px;color:#efdda9;font-size:13px;line-height:1.8;margin-top:12px}.bank-account.show{display:block}.bank-actions{display:flex;gap:9px;margin-top:16px}.bank-actions button{flex:1;padding:13px;border-radius:9px;border:1px solid #92742e;font-weight:900}.bank-actions .continue{background:#efc34e;color:#17150e}</style></head><body><main class="wrap"><a class="brand" href="index.html">ОЙРХОН<span>.мн</span></a><section class="panel"><div class="eyebrow">ОЙРХОН · БИЗНЕСИЙН БҮРТГЭЛ</div><h1>Бизнесээ танилцуулаарай.</h1><p class="sub">Бизнесийн мэдээллээ илгээнэ үү. Админ хянаж баталгаажуулсны дараа бизнесийн лавлахад нийтлэгдэнэ.</p><div class="notice" id="feeNotice" hidden aria-live="polite"></div><form id="form" onsubmit="return false;"><input type="hidden" id="selectedBankField" value=""><div class="grid">
 <div class="full"><label for="name">Бизнесийн нэр *</label><input id="name" required minlength="2" maxlength="120" placeholder="Байгууллага, дэлгүүрийн нэр"></div>
 <div><label for="category">Үйл ажиллагааны төрөл *</label><select id="category" required>
-<option value="">Үйл ажиллагаагаа сонгох</option>
-<optgroup label="Худалдаа">
-<option value="shop|Супермаркет, хүнсний дэлгүүр">Супермаркет, хүнсний дэлгүүр</option>
-<option value="shop|Зах, худалдааны төв">Зах, худалдааны төв</option>
-<option value="shop|Гар утас, таблет">Гар утас, таблет</option>
-<option value="shop|Компьютер, дагалдах хэрэгсэл">Компьютер, дагалдах хэрэгсэл</option>
-<option value="shop|Гэр ахуйн цахилгаан бараа">Гэр ахуйн цахилгаан бараа</option>
-<option value="shop|Хувцас, гутал">Хувцас, гутал</option>
-<option value="shop|Гоо сайхан, арьс арчилгаа">Гоо сайхан, арьс арчилгаа</option>
-<option value="shop|Гэр ахуйн бараа">Гэр ахуйн бараа</option>
-<option value="shop|Спорт, аяллын хэрэгсэл">Спорт, аяллын хэрэгсэл</option>
-<option value="shop|Хүүхдийн бараа">Хүүхдийн бараа</option>
-<option value="shop|Тавилга, интерьер">Тавилга, интерьер</option>
-<option value="shop|Бусад бараа">Бусад бараа</option>
-</optgroup>
-<optgroup label="Үл хөдлөх">
-<option value="service|Орон сууц худалдах">Орон сууц худалдах</option>
-<option value="service|Орон сууц түрээслэх">Орон сууц түрээслэх</option>
-<option value="service|Хаус, амины орон сууц">Хаус, амины орон сууц</option>
-<option value="service|Газар худалдах">Газар худалдах</option>
-<option value="service|Оффис, үйлчилгээний талбай">Оффис, үйлчилгээний талбай</option>
-<option value="service|Агуулах, үйлдвэрлэлийн байр">Агуулах, үйлдвэрлэлийн байр</option>
-<option value="service|Үл хөдлөх хөрөнгийн зуучлал">Үл хөдлөх хөрөнгийн зуучлал</option>
-</optgroup>
-<optgroup label="Авто">
-<option value="service|Суудлын автомашин">Суудлын автомашин</option>
-<option value="service|Жийп, SUV">Жийп, SUV</option>
-<option value="service|Ачааны автомашин">Ачааны автомашин</option>
-<option value="service|Мотоцикл">Мотоцикл</option>
-<option value="service|Авто сэлбэг">Авто сэлбэг</option>
-<option value="service|Дугуй, обуд">Дугуй, обуд</option>
-<option value="service|Автозасвар, оношилгоо">Автозасвар, оношилгоо</option>
+<option value="">Үйл ажиллагааны ангиллаа сонгох</option>
+<option value="service|Цахилгаанчин">Цахилгаанчин</option>
+<option value="service|Сантехникч">Сантехникч</option>
+<option value="service|Авто засвар">Авто засвар</option>
 <option value="service|Автомашин угаалга">Автомашин угаалга</option>
-<option value="service|Авто түрээс">Авто түрээс</option>
-<option value="service|Дугуй засвар, вулканжуулалт">Дугуй засвар, вулканжуулалт</option>
-<option value="service|Авто чирэгч, тусламж">Авто чирэгч, тусламж</option>
-<option value="service|Аккумулятор, гагнуурын үйлчилгээ">Аккумулятор, гагнуурын үйлчилгээ</option>
-</optgroup>
-<optgroup label="Үйлчилгээ">
-<option value="service|Гэр ахуйн засвар">Гэр ахуйн засвар</option>
-<option value="service|Цэвэрлэгээ">Цэвэрлэгээ</option>
-<option value="service|Сантехник, цахилгаан">Сантехник, цахилгаан</option>
-<option value="service|Барилга, засал">Барилга, засал</option>
-<option value="service|Тээвэр, хүргэлт">Тээвэр, хүргэлт</option>
-<option value="service|Гоо сайхан">Гоо сайхан</option>
-<option value="service|Хууль, зөвлөгөө">Хууль, зөвлөгөө</option>
-<option value="service|Фото, видео үйлчилгээ">Фото, видео үйлчилгээ</option>
-<option value="service|Мужаан, тавилга">Мужаан, тавилга</option>
-<option value="service|Халаалт, агааржуулалт">Халаалт, агааржуулалт</option>
-<option value="service|Зам, талбайн тусламж">Зам, талбайн тусламж</option>
-</optgroup>
-<optgroup label="Хоол, хүнс">
-<option value="food|Ресторан, кафе">Ресторан, кафе</option>
-<option value="food|Хүргэлтийн хоол">Хүргэлтийн хоол</option>
-<option value="food|Мах, махан бүтээгдэхүүн">Мах, махан бүтээгдэхүүн</option>
-<option value="food|Жимс, ногоо">Жимс, ногоо</option>
-<option value="food|Талх, нарийн боов">Талх, нарийн боов</option>
-<option value="food|Кофе, ундаа">Кофе, ундаа</option>
-</optgroup>
-<optgroup label="Ажил, бизнес">
-<option value="company|Ажлын байр">Ажлын байр</option>
-<option value="company|Цагийн ажил">Цагийн ажил</option>
-<option value="company|Зайнаас ажиллах">Зайнаас ажиллах</option>
-<option value="company|Бизнесийн үйлчилгээ">Бизнесийн үйлчилгээ</option>
-<option value="company|Тоног төхөөрөмж">Тоног төхөөрөмж</option>
-<option value="company|Түншлэл, хөрөнгө оруулалт">Түншлэл, хөрөнгө оруулалт</option>
-</optgroup>
-<optgroup label="Боловсрол">
-<option value="service|Хэлний сургалт">Хэлний сургалт</option>
-<option value="service|Мэргэжлийн сургалт">Мэргэжлийн сургалт</option>
-<option value="service|Хүүхдийн сургалт">Хүүхдийн сургалт</option>
-<option value="service|Онлайн сургалт">Онлайн сургалт</option>
-<option value="service|Их, дээд сургууль">Их, дээд сургууль</option>
-<option value="service|Хувийн багш">Хувийн багш</option>
-</optgroup>
-<optgroup label="Эрүүл мэнд">
-<option value="service|Эмнэлэг, клиник">Эмнэлэг, клиник</option>
-<option value="service|Шүдний эмнэлэг">Шүдний эмнэлэг</option>
-<option value="service|Эмийн сан">Эмийн сан</option>
-<option value="service|Оношилгоо, лаборатори">Оношилгоо, лаборатори</option>
-<option value="service|Сэргээн засах">Сэргээн засах</option>
-<option value="service|Эрүүл мэндийн зөвлөгөө">Эрүүл мэндийн зөвлөгөө</option>
-</optgroup>
-<optgroup label="Аялал">
-<option value="service|Аяллын багц">Аяллын багц</option>
-<option value="service|Зочид буудал">Зочид буудал</option>
+<option value="service|Дугуй засвар">Дугуй засвар</option>
+<option value="service|Гагнуурчин">Гагнуурчин</option>
+<option value="service|Барилгын засал">Барилгын засал</option>
+<option value="service|Интерьер">Интерьер</option>
+<option value="service|Такси, унаа">Такси, унаа</option>
 <option value="service|Амралтын газар">Амралтын газар</option>
-<option value="service|Онгоц, тээврийн тасалбар">Онгоц, тээврийн тасалбар</option>
-<option value="service|Хөтөч, аяллын үйлчилгээ">Хөтөч, аяллын үйлчилгээ</option>
-<option value="service|Жуулчны бааз, кемп">Жуулчны бааз, кемп</option>
-</optgroup>
-<optgroup label="Үзвэр, эвент">
-<option value="service|Тоглолт">Тоглолт</option>
-<option value="service|Кино, театр">Кино, театр</option>
-<option value="service|Үзэсгэлэн">Үзэсгэлэн</option>
-<option value="service|Спортын арга хэмжээ">Спортын арга хэмжээ</option>
-<option value="service|Хурим, арга хэмжээний үйлчилгээ">Хурим, арга хэмжээний үйлчилгээ</option>
-</optgroup>
-<optgroup label="Амьтан">
-<option value="service|Нохой, муур">Нохой, муур</option>
-<option value="service|Амьтны хэрэгсэл">Амьтны хэрэгсэл</option>
-<option value="service|Мал эмнэлэг">Мал эмнэлэг</option>
-<option value="service|Амьтан асаргаа">Амьтан асаргаа</option>
-<option value="service|Амьтан үрчлүүлэх">Амьтан үрчлүүлэх</option>
-</optgroup>
-<optgroup label="Бусад">
-<option value="company|Олон нийтийн мэдээлэл">Олон нийтийн мэдээлэл</option>
-<option value="company|Сайн дурын ажил">Сайн дурын ажил</option>
-<option value="company|Хандив, тусламж">Хандив, тусламж</option>
-<option value="company|Бусад ангилал">Бусад ангилал</option>
-</optgroup>
+<option value="service|Жуулчны бааз">Жуулчны бааз</option>
+<option value="service|Цэвэрлэгээ">Цэвэрлэгээ</option>
+<option value="service|Үсчин, гоо сайхан">Үсчин, гоо сайхан</option>
+<option value="service|Зочид буудал">Зочид буудал</option>
+<option value="service|Амралт, сувилал">Амралт, сувилал</option>
+<option value="food|Ресторан">Ресторан</option>
+<option value="food|Кафе, цайны газар">Кафе, цайны газар</option>
+<option value="shop|Дэлгүүр, худалдаа">Дэлгүүр, худалдаа</option>
+<option value="shop|Барилгын материал">Барилгын материал</option>
+<option value="shop|Авто сэлбэг">Авто сэлбэг</option>
+<option value="service|АТМ хайх">АТМ хайх</option>
+<option value="service|Бүх үйлчилгээ">Бүх үйлчилгээ</option>
 </select></div>
 <div><label for="location">Байршил *</label><select id="location" required><option value="">Аймаг, хот сонгох</option><option>Улаанбаатар</option><option>Архангай</option><option>Баян-Өлгий</option><option>Баянхонгор</option><option>Булган</option><option>Говь-Алтай</option><option>Говьсүмбэр</option><option>Дархан-Уул</option><option>Дорноговь</option><option>Дорнод</option><option>Дундговь</option><option>Завхан</option><option>Орхон</option><option>Өвөрхангай</option><option>Өмнөговь</option><option>Сүхбаатар</option><option>Сэлэнгэ</option><option>Төв</option><option>Увс</option><option>Ховд</option><option>Хөвсгөл</option><option>Хэнтий</option></select></div>\n<div><label for="subLocation">Сум / дүүрэг</label><input id="subLocation" maxlength="80" required placeholder="Жишээ: Улиастай сум, 1-р баг"><p class="hint">Сум, дүүрэг эсвэл багийн нэрээ бичнэ үү.</p></div>
 <div class="full"><label>Үйлчилгээний яг байршил</label><button class="location-btn" id="openMapBtn" type="button">🗺️ Газрын зураг нээж байршил сонгох</button><p class="hint" id="locationStatus" aria-live="polite">Эхлээд аймаг, сум/дүүргээ сонгоод газрын зураг дээр байршлаа тэмдэглэнэ үү. GPS шаардлагагүй.</p><div class="map-panel" id="mapPanel"><p class="map-help">Сонгосон аймаг, сумын орчимд газрын зураг нээгдэнэ. Үйлчилгээнийхээ байршил дээр нэг дарж шар тэмдэглэгээ тавина. Тэмдэглэгээг чирж засаж болно.</p><div id="locationMap" class="map-canvas"></div><div class="map-actions"><button type="button" id="mapSearchBtn">Сонгосон сум руу очих</button><button type="button" class="confirm" id="confirmMapBtn" disabled>✓ Байршил батлах</button></div></div></div>
