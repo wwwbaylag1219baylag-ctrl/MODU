@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="mn"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10110f">
-<meta name="description" content="Ойрхон.мн — Ойр орчмын үйлчилгээ, бизнес, хямдрал, хэрэгтэй мэдээлэл нэг дор.">
-<title>Ойрхон.мн — Ойр орчмын хэрэгтэй бүх зүйл нэг дор</title>
+<meta name="description" content="Ойрхон.мн — Монголын өнцөг булан бүрт тантай хамт. Ойр орчмын үйлчилгээ, засвар, аялал амралт нэг дор.">
+<title>Ойрхон.мн — Монголын өнцөг булан бүрт тантай хамт</title>
 <style>
 :root{--bg:#10110f;--surface:#191a17;--surface2:#20211d;--gold:#efc34e;--text:#f7f5ed;--muted:#aaa99f;--line:#34352f;--green:#9fc58c;--blue:#8fc5e8;--pink:#eaa3b0;--orange:#e9a76c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1220px,calc(100% - 40px));margin:auto}
@@ -24,22 +24,28 @@ footer{border-top:1px solid var(--line);padding:27px 0 35px}.foot{display:flex;j
 <body>
 <header class="top"><div class="wrap toprow">
 <a class="logo" href="index.html">ОЙРХОН<span>.мн</span></a>
-<label class="location" aria-label="Байршил"><span>⌖</span><select id="location"><option>Улаанбаатар</option><option>Дархан</option><option>Эрдэнэт</option><option>Орон нутаг</option></select></label>
+<label class="location" aria-label="Байршил"><span>⌖</span><select id="location" aria-label="Аймаг, хот"><option>Улаанбаатар</option><option>Архангай</option><option>Баян-Өлгий</option><option>Баянхонгор</option><option>Булган</option><option>Говь-Алтай</option><option>Говьсүмбэр</option><option>Дархан-Уул</option><option>Дорноговь</option><option>Дорнод</option><option>Дундговь</option><option>Завхан</option><option>Орхон</option><option>Өвөрхангай</option><option>Өмнөговь</option><option>Сүхбаатар</option><option>Сэлэнгэ</option><option>Төв</option><option>Увс</option><option>Ховд</option><option>Хөвсгөл</option><option>Хэнтий</option></select></label>
 <form class="search" id="searchForm"><input id="searchInput" placeholder="Цахилгаанчин, сантехникч, авто засвар хайх..." aria-label="Хайлт"><button type="submit">Хайх →</button></form>
 <div class="account"><a class="post" href="submit.html">＋ Зар нийтлэх</a><a href="businesses.html">Бизнесүүд</a><a id="adminManagementLink" href="admin.html" style="display:none">⚙ Админ удирдлага</a><a href="auth.html">Нэвтрэх</a><a class="register" href="auth.html?mode=signup">Бүртгүүлэх</a></div>
 </div><div class="navline"><nav class="wrap navitems">
 <a href="#deals">Хямдрал</a><a class="active" href="businesses.html?category=service">Үйлчилгээ</a><a href="listings.html?category=food">Хоол</a><a href="businesses.html">Бизнес</a><a href="#information">Мэдээлэл</a><a href="listings.html?category=events">Эвент</a><a href="#nearby">Ойр орчин</a>
 </nav></div></header>
 <main>
-<section class="hero"><div class="wrap"><div class="hero-inner"><div class="eyebrow">ТАНД ХЭРЭГТЭЙ ҮЙЛЧИЛГЭЭГ ОЙРООСОО</div><h1>Хэрэгтэй хүнээ<br><em>ойрхон ол.</em></h1><p>Цахилгаанчин, сантехникч, авто засвар, гэр ахуйн засвар болон бусад үйлчилгээг байршлаар хайж, шууд холбогдоорой.</p><div class="hero-cta"><a class="btn gold" href="businesses.html?category=service">Үйлчилгээ хайх →</a><a class="btn outline" href="business-form.html">Үйлчилгээгээ бүртгүүлэх</a></div></div></div></section>
-<section class="section" id="categories"><div class="wrap"><div class="section-head"><div><h2>Ямар үйлчилгээ хэрэгтэй вэ?</h2><p>Үйлчилгээний төрлөө сонгоод ойр байгаа мэргэжилтэн, байгууллагыг хайгаарай.</p></div><a class="more" href="categories.html">БҮХ АНГИЛАЛ →</a></div><div class="category-grid">
+<section class="hero"><div class="wrap"><div class="hero-inner"><div class="eyebrow">МОНГОЛЫН ӨНЦӨГ БУЛАН БҮРТ ТАНТАЙ ХАМТ</div><h1>Хэрэгтэй хүнээ<br><em>ойрхон ол.</em></h1><p>Такси, дугуй засвар, гагнуурчин, барилгын засал, интерьер, амралтын газар болон өдөр тутмын хэрэгтэй үйлчилгээг Монголын хаанаас ч ойроосоо хайгаарай.</p><div class="hero-cta"><a class="btn gold" href="businesses.html?category=service">Үйлчилгээ хайх →</a><a class="btn outline" href="business-form.html">Үйлчилгээгээ бүртгүүлэх</a></div></div></div></section>
+<section class="section" id="categories"><div class="wrap"><div class="section-head"><div><h2>Танд юу хэрэгтэй байна вэ?</h2><p>Үйлчилгээ, засвар, аялал амралт гээд хэрэгтэй бүхнээ ойроосоо хайгаарай.</p></div><a class="more" href="categories.html">БҮХ АНГИЛАЛ →</a></div><div class="category-grid">
 <a class="category c1" href="businesses.html?category=service&q=Цахилгаанчин"><div class="ico">⚡</div><b>Цахилгаанчин</b><small>Цахилгааны засвар</small></a>
 <a class="category c2" href="businesses.html?category=service&q=Сантехникч"><div class="ico">🔧</div><b>Сантехникч</b><small>Ус, дулаан, хоолой</small></a>
 <a class="category c3" href="businesses.html?category=service&q=Авто засвар"><div class="ico">🚗</div><b>Авто засвар</b><small>Машин оношилгоо</small></a>
-<a class="category c4" href="businesses.html?category=service&q=Гэр ахуйн засвар"><div class="ico">🛠️</div><b>Гэр ахуйн засвар</b><small>Тоног төхөөрөмж</small></a>
-<a class="category c5" href="businesses.html?category=service&q=Цэвэрлэгээ"><div class="ico">🧹</div><b>Цэвэрлэгээ</b><small>Гэр, оффис</small></a>
-<a class="category c6" href="businesses.html?category=service&q=Үсчин"><div class="ico">💈</div><b>Үсчин, гоо сайхан</b><small>Хувийн үйлчилгээ</small></a>
-<a class="category c7" href="businesses.html?category=service"><div class="ico">📍</div><b>Бүх үйлчилгээ</b><small>Бусад мэргэжилтэн</small></a>
+<a class="category c4" href="businesses.html?category=service&q=Дугуй засвар"><div class="ico">🛞</div><b>Дугуй засвар</b><small>Явуулын дуудлага</small></a>
+<a class="category c5" href="businesses.html?category=service&q=Гагнуурчин"><div class="ico">🔥</div><b>Гагнуурчин</b><small>Төмөр хийц, гагнуур</small></a>
+<a class="category c6" href="businesses.html?category=service&q=Барилгын засал"><div class="ico">🧱</div><b>Барилгын засал</b><small>Өрлөг, шавардлага</small></a>
+<a class="category c7" href="businesses.html?category=service&q=Интерьер"><div class="ico">🛋️</div><b>Интерьер</b><small>Дизайн, тохижилт</small></a>
+<a class="category c1" href="businesses.html?category=service&q=Такси"><div class="ico">🚕</div><b>Такси, унаа</b><small>Ойр болон холын зам</small></a>
+<a class="category c2" href="businesses.html?category=service&q=Амралтын газар"><div class="ico">🏕️</div><b>Амралтын газар</b><small>Ойрхон амрах газар</small></a>
+<a class="category c3" href="businesses.html?category=service&q=Жуулчны бааз"><div class="ico">🌲</div><b>Жуулчны бааз</b><small>Аялал, байрлах газар</small></a>
+<a class="category c4" href="businesses.html?category=service&q=Цэвэрлэгээ"><div class="ico">🧹</div><b>Цэвэрлэгээ</b><small>Гэр, оффис</small></a>
+<a class="category c5" href="businesses.html?category=service&q=Үсчин"><div class="ico">💈</div><b>Үсчин, гоо сайхан</b><small>Хувийн үйлчилгээ</small></a>
+<a class="category c6" href="businesses.html?category=service"><div class="ico">📍</div><b>Бүх үйлчилгээ</b><small>Бусад мэргэжилтэн</small></a>
 </div></div></section>
 <section class="section" id="deals"><div class="wrap"><div class="section-head"><div><h2>Өнөөдрийн онцлох хямдрал</h2><p>Бараа, үйлчилгээний онцгой саналууд.</p></div><a class="more" href="deals.html">БҮГДИЙГ ҮЗЭХ →</a></div>
 <div class="deals">
