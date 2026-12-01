@@ -25,21 +25,21 @@ footer{border-top:1px solid var(--line);padding:27px 0 35px}.foot{display:flex;j
 <header class="top"><div class="wrap toprow">
 <a class="logo" href="index.html">ОЙРХОН<span>.мн</span></a>
 <label class="location" aria-label="Байршил"><span>⌖</span><select id="location"><option>Улаанбаатар</option><option>Дархан</option><option>Эрдэнэт</option><option>Орон нутаг</option></select></label>
-<form class="search" id="searchForm"><input id="searchInput" placeholder="Бараа, үйлчилгээ, газар хайх..." aria-label="Хайлт"><button type="submit">Хайх →</button></form>
+<form class="search" id="searchForm"><input id="searchInput" placeholder="Цахилгаанчин, сантехникч, авто засвар хайх..." aria-label="Хайлт"><button type="submit">Хайх →</button></form>
 <div class="account"><a class="post" href="submit.html">＋ Зар нийтлэх</a><a href="businesses.html">Бизнесүүд</a><a id="adminManagementLink" href="admin.html" style="display:none">⚙ Админ удирдлага</a><a href="auth.html">Нэвтрэх</a><a class="register" href="auth.html?mode=signup">Бүртгүүлэх</a></div>
 </div><div class="navline"><nav class="wrap navitems">
-<a href="#deals">Хямдрал</a><a href="listings.html?category=services">Үйлчилгээ</a><a href="listings.html?category=food">Хоол</a><a href="businesses.html">Бизнес</a><a href="#information">Мэдээлэл</a><a href="listings.html?category=events">Эвент</a><a href="#nearby">Ойр орчин</a>
+<a href="#deals">Хямдрал</a><a class="active" href="businesses.html?category=service">Үйлчилгээ</a><a href="listings.html?category=food">Хоол</a><a href="businesses.html">Бизнес</a><a href="#information">Мэдээлэл</a><a href="listings.html?category=events">Эвент</a><a href="#nearby">Ойр орчин</a>
 </nav></div></header>
 <main>
-<section class="hero"><div class="wrap"><div class="hero-inner"><div class="eyebrow">МОНГОЛЫН ӨДӨР ТУТМЫН НЭГ ЦЭГ</div><h1>Танд хэрэгтэй зүйлс<br><em>ойрхон.</em></h1><p>Хямдрал, үйлчилгээ, хоол, бизнес, мэдээлэл, эвент — таны амьдралд хэрэгтэй бүхнийг нэг дороос.</p><div class="hero-cta"><a class="btn gold" href="#deals">Өнөөдрийн хямдрал үзэх →</a><a class="btn outline" href="#categories">Ангилал үзэх</a></div></div></div></section>
-<section class="section" id="categories"><div class="wrap"><div class="section-head"><div><h2>Үндсэн ангиллууд</h2><p>Хэрэгтэй зүйлээ өнгөөр ялгасан ангиллаас хурдан олоорой.</p></div><a class="more" href="categories.html">БҮХ АНГИЛАЛ →</a></div><div class="category-grid">
-<a class="category c1" href="categories.html?category=shopping"><div class="ico">🛍️</div><b>Худалдаа</b><small>Бараа бүтээгдэхүүн</small></a>
-<a class="category c2" href="categories.html?category=services"><div class="ico">🛠️</div><b>Үйлчилгээ</b><small>Мэргэжлийн тусламж</small></a>
-<a class="category c3" href="categories.html?category=food"><div class="ico">🍜</div><b>Хоол, хүнс</b><small>Ресторан, хүргэлт</small></a>
-<a class="category c4" href="categories.html?category=jobs"><div class="ico">💼</div><b>Ажил, бизнес</b><small>Ажлын байр, боломж</small></a>
-<a class="category c5" href="categories.html?category=education"><div class="ico">📚</div><b>Боловсрол</b><small>Сургалт, хичээл</small></a>
-<a class="category c6" href="categories.html?category=events"><div class="ico">🎭</div><b>Эвент</b><small>Үзвэр, арга хэмжээ</small></a>
-<a class="category c7" href="#nearby"><div class="ico">📍</div><b>Ойр орчин</b><small>Таны ойролцоо</small></a>
+<section class="hero"><div class="wrap"><div class="hero-inner"><div class="eyebrow">ТАНД ХЭРЭГТЭЙ ҮЙЛЧИЛГЭЭГ ОЙРООСОО</div><h1>Хэрэгтэй хүнээ<br><em>ойрхон ол.</em></h1><p>Цахилгаанчин, сантехникч, авто засвар, гэр ахуйн засвар болон бусад үйлчилгээг байршлаар хайж, шууд холбогдоорой.</p><div class="hero-cta"><a class="btn gold" href="businesses.html?category=service">Үйлчилгээ хайх →</a><a class="btn outline" href="business-form.html">Үйлчилгээгээ бүртгүүлэх</a></div></div></div></section>
+<section class="section" id="categories"><div class="wrap"><div class="section-head"><div><h2>Ямар үйлчилгээ хэрэгтэй вэ?</h2><p>Үйлчилгээний төрлөө сонгоод ойр байгаа мэргэжилтэн, байгууллагыг хайгаарай.</p></div><a class="more" href="categories.html">БҮХ АНГИЛАЛ →</a></div><div class="category-grid">
+<a class="category c1" href="businesses.html?category=service&q=Цахилгаанчин"><div class="ico">⚡</div><b>Цахилгаанчин</b><small>Цахилгааны засвар</small></a>
+<a class="category c2" href="businesses.html?category=service&q=Сантехникч"><div class="ico">🔧</div><b>Сантехникч</b><small>Ус, дулаан, хоолой</small></a>
+<a class="category c3" href="businesses.html?category=service&q=Авто засвар"><div class="ico">🚗</div><b>Авто засвар</b><small>Машин оношилгоо</small></a>
+<a class="category c4" href="businesses.html?category=service&q=Гэр ахуйн засвар"><div class="ico">🛠️</div><b>Гэр ахуйн засвар</b><small>Тоног төхөөрөмж</small></a>
+<a class="category c5" href="businesses.html?category=service&q=Цэвэрлэгээ"><div class="ico">🧹</div><b>Цэвэрлэгээ</b><small>Гэр, оффис</small></a>
+<a class="category c6" href="businesses.html?category=service&q=Үсчин"><div class="ico">💈</div><b>Үсчин, гоо сайхан</b><small>Хувийн үйлчилгээ</small></a>
+<a class="category c7" href="businesses.html?category=service"><div class="ico">📍</div><b>Бүх үйлчилгээ</b><small>Бусад мэргэжилтэн</small></a>
 </div></div></section>
 <section class="section" id="deals"><div class="wrap"><div class="section-head"><div><h2>Өнөөдрийн онцлох хямдрал</h2><p>Бараа, үйлчилгээний онцгой саналууд.</p></div><a class="more" href="deals.html">БҮГДИЙГ ҮЗЭХ →</a></div>
 <div class="deals">
@@ -57,7 +57,7 @@ footer{border-top:1px solid var(--line);padding:27px 0 35px}.foot{display:flex;j
 
 <section class="section" id="nearby"><div class="wrap"><div class="section-head"><div><h2>Ойр орчинд</h2><p>Таны сонгосон байршилд ойр бизнес, үйлчилгээ.</p></div></div><div class="info-card"><div><div class="info-label">БАЙРШЛЫН ҮЙЛЧИЛГЭЭ</div><h3>Ойр байгаа газруудыг нэг дороос</h3><p>Таны ойролцоох дэлгүүр, үйлчилгээ, хоолны газрыг газрын зургаар нээнэ. <a class="more" href="https://www.google.com/maps/search/businesses+near+me" target="_blank" rel="noopener noreferrer">ОЙР БАЙГАА ГАЗРУУД →</a></p></div><div class="info-icon">📍</div></div></div></section>
 <section class="section" id="business"><div class="wrap"><div class="section-head"><div><h2>Онцлох бизнесүүд</h2><p>ОЙРХОН-д нэгдсэн бизнес, үйлчилгээ эрхлэгчид.</p></div><a class="more" href="businesses.html">БҮХ ҮЙЛЧИЛГЭЭ, БИЗНЕС →</a></div><div class="bizgrid">
-<a class="biz" href="businesses.html"><div class="bizlogo">A</div><div><h3>Бизнесийн жишээ №1</h3><p>Худалдаа · Улаанбаатар</p><div class="verified">✦ Бизнесийн танилцуулга</div></div></a>
+<a class="biz" href="businesses.html"><div class="bizlogo">A</div><div><h3>Бизнесийн жишээ №1</h3><p>Үйлчилгээ · Улаанбаатар</p><div class="verified">✦ Бизнесийн танилцуулга</div></div></a>
 <a class="biz" href="businesses.html"><div class="bizlogo">B</div><div><h3>Бизнесийн жишээ №2</h3><p>Үйлчилгээ · Улаанбаатар</p><div class="verified">✦ Бизнесийн танилцуулга</div></div></a>
 <a class="biz" href="businesses.html"><div class="bizlogo">C</div><div><h3>Бизнесийн жишээ №3</h3><p>Хоол, ресторан · Улаанбаатар</p><div class="verified">✦ Бизнесийн танилцуулга</div></div></a>
 </div><p class="info-foot">Бизнесийн нэрс нь жишээ. Бодит бизнесийн профайл, лого, баталгаажуулалт өгөгдлийн сантай холбогдоно.</p></div></section>
@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);padding:27px 0 35px}.foot{display:flex;j
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 function notice(m){alert(m)}
-document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim(),loc=document.getElementById('location').value;if(!q){location.href='listings.html?location='+encodeURIComponent(loc);return}location.href='listings.html?q='+encodeURIComponent(q)+'&location='+encodeURIComponent(loc)});
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim(),loc=document.getElementById('location').value;if(!q){location.href='businesses.html?location='+encodeURIComponent(loc);return}location.href='businesses.html?q='+encodeURIComponent(q)+'&location='+encodeURIComponent(loc)});
 const weatherText={0:'Цэлмэг',1:'Ихэнхдээ цэлмэг',2:'Багавтар үүлтэй',3:'Үүлэрхэг',45:'Манантай',48:'Хяруу манан',51:'Шиврээ бороо',53:'Шиврээ бороо',55:'Их шиврээ',61:'Бороо',63:'Бороо',65:'Ширүүн бороо',71:'Цас',73:'Цас',75:'Их цас',80:'Аадар бороо',81:'Аадар бороо',82:'Ширүүн аадар',95:'Аянгатай',96:'Мөндөртэй аянга',99:'Ширүүн мөндөртэй аянга'};
 (async()=>{const node=document.getElementById('weatherValue'),meta=document.getElementById('weatherMeta');try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.9184&longitude=106.9177&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Asia%2FUlaanbaatar');if(!r.ok)throw Error('weather');const j=await r.json(),v=j.current;node.textContent=Math.round(v.temperature_2m)+'°C · '+(weatherText[v.weather_code]||'Цаг агаар');meta.textContent='Мэдрэгдэх '+Math.round(v.apparent_temperature)+'°C · Чийг '+v.relative_humidity_2m+'% · Салхи '+Math.round(v.wind_speed_10m)+' км/ц';}catch(e){node.textContent='Мэдээлэл түр боломжгүй';meta.textContent='Дараа дахин ачаална уу.'}})();
 (async()=>{const node=document.getElementById('currencyMeta'),updated=document.getElementById('infoUpdated');try{const r=await fetch('https://oyxvjatfuqzukdrdlvfb.supabase.co/functions/v1/niit-exchange-rates');if(!r.ok)throw Error('currency');const j=await r.json();if(!j.rates?.USD)throw Error('currency');const x=j.rates,fmt=n=>n>0?new Intl.NumberFormat('mn-MN',{maximumFractionDigits:1}).format(n):'—';node.textContent='1 USD ≈ '+fmt(x.USD)+' ₮ · 1 EUR ≈ '+fmt(x.EUR)+' ₮ · 1 CNY ≈ '+fmt(x.CNY)+' ₮';updated.textContent='Эх сурвалж: '+j.source+' · Огноо: '+(j.date||'өнөөдөр')+'. Цаг агаар: Open-Meteo.';}catch(e){node.textContent='Ханш түр боломжгүй. Дараа дахин ачаална уу.'}})();
